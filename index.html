@@ -10,28 +10,28 @@
 </head>
 <body>
 
-  <section>
-     <div>
-      <div>
-        <input type="text" placeholder="Enter City Name...">
-        <button>?</button>
-      </div>
-      <div><img src="./assets/clear.webp" class="w-18"></div>
-      <h2>22 &deg;C</h2>
-      <p>Rajshahi</p>
-      <div class="flex">
-        <div class="flex">
+  <section class="flex justify-center items-center min-h-screen bg-[url('./assets/clear.webp')] bg-top-left bg-no-repeat">
+     <div class="border rounded-lg p-8 flex flex-col items-center backdrop-blur-lg">
+      <div class="flex items-center gap-2">
+  <input type="text" class="h-10 px-5 rounded-full border text-lg" placeholder="Enter City Name...">
+  <button class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center text-lg">⌕</button>
+</div>
+      <div><img src="./assets/clear.webp" class="w-30"></div>
+      <h2 class="text-4xl font-bold">22 &deg;C</h2>
+      <p class="text-xl">Rajshahi</p>
+      <div class="flex gap-4 mt-4">
+        <div class="flex gap-3 items-center">
           <img src="./assets/humidity.png" class="h-8">
           <div>
-            <p>53% </p>
-          <p>Humidity</p>
+            <p class="text-2xl font-semibold">53% </p>
+          <p class="text-lg">Humidity</p>
           </div>
         </div>
-        <div class="flex">
+        <div class="flex gap-3 items-center">
           <img src="./assets/wind.png" class="h-8">
           <div>
-            <p>5.3 km/h </p>
-          <p>Wind Speed</p>
+            <p class="text-2xl font-semibold">5.3 km/h </p>
+          <p class="text-lg">Wind Speed</p>
           </div>
         </div>
       </div>
