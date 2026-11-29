@@ -1,44 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Weather</title>
-    <link rel="shortcut icon" href="./assets/cloud.png" type="image/x-icon">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Weather</title>
+  <link rel="shortcut icon" href="./assets/cloud.png" type="image/x-icon">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <section class="flex justify-center items-center min-h-screen bg-[url('./assets/clear.webp')] bg-top-left bg-no-repeat" id="hero-image">
-     <div class="border rounded-lg p-8 flex flex-col items-center backdrop-blur-lg">
+  <section
+    class="flex justify-center items-center min-h-screen bg-[url('./assets/clear.webp')] bg-top-left bg-no-repeat"
+    id="hero-image">
+    <div class="border border-gray-300 rounded-lg m-4 p-8 flex flex-col items-center backdrop-blur-lg">
+
       <div class="flex items-center gap-2" id="search">
-  <input type="text" class="h-10 px-5 rounded-full border text-lg" placeholder="Enter City Name...">
-  <button class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center text-lg">⌕</button>
-</div>
-      <div><img src="./assets/clear.webp" class="w-30" id="weather-icon"></div>
-      <h2 class="text-4xl font-bold" id="temp">22 &deg;C</h2>
-      <p class="text-xl" id="city">Rajshahi</p>
-      <div class="flex gap-4 mt-4">
-        <div class="flex gap-3 items-center">
-          <img src="./assets/humidity.png" class="h-8">
-          <div>
-            <p class="text-2xl font-semibold" id="humidity">53% </p>
-          <p class="text-lg">Humidity</p>
+        <input type="text" class="h-10 px-5 rounded-full text-lg  bg-white border border-gray-300 focus:outline-none"
+          placeholder="Enter City Name...">
+        <button
+          class="w-10 h-10 shrink-0 border border-gray-300 rounded-full bg-white flex items-center justify-center text-lg">⌕</button>
+      </div>
+
+      <div class="mt-4 hidden text-2xl font-bold text-gray-700" id="error">
+        <p>Invalid City Name!</p>
+      </div>
+
+
+      <div class="hidden" id="weather">
+        <div class="flex flex-col items-center">
+
+          <div><img src="./assets/clear.webp" class="w-30" id="weather-icon"></div>
+          <h2 class="text-5xl font-bold" id="temp">22 &deg;C</h2>
+          <p class="text-xl" id="city">Rajshahi</p>
+          <div class="flex gap-4 mt-4">
+            <div class="flex gap-3 items-center">
+              <img src="./assets/humidity.png" class="h-8">
+              <div>
+                <p class="text-2xl font-semibold" id="humidity">53% </p>
+                <p class="text-lg">Humidity</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-center">
+              <img src="./assets/wind.png" class="h-8">
+              <div>
+                <p class="text-2xl font-semibold" id="wind">5.3 km/h</p>
+                <p class="text-lg">Wind Speed</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="flex gap-3 items-center">
-          <img src="./assets/wind.png" class="h-8">
-          <div>
-            <p class="text-2xl font-semibold" id="wind">5.3 km/h</p>
-          <p class="text-lg">Wind Speed</p>
-          </div>
+
         </div>
       </div>
-     </div>
+
+    </div>
   </section>
 
   <script src="./app.js"></script>
 
 </body>
+
 </html>

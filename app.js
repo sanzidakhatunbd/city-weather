@@ -10,6 +10,12 @@ const heroImage = document.querySelector("#hero-image")
 
 async function weatherCheck(city) {
     const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+
+    if (response.status === 404) {
+        document.querySelector("#error").style.display = "block";
+        document.querySelector("#weather").style.display = "none";
+    }
+
     let data = await response.json();
 
     document.querySelector("#city").innerHTML = data.name;
@@ -23,24 +29,26 @@ async function weatherCheck(city) {
     }
     else if (data.weather[0].main === "Clear") {
         weatherIcon.src = "./assets/clear.webp";
-         heroImage.style.backgroundImage = "url('./assets/clear.webp')";
+        heroImage.style.backgroundImage = "url('./assets/clear.webp')";
     }
     else if (data.weather[0].main === "Drizzle") {
         weatherIcon.src = "./assets/drizzle.png";
-         heroImage.style.backgroundImage = "url('./assets/drizzle.png')";
+        heroImage.style.backgroundImage = "url('./assets/drizzle.png')";
     }
     else if (data.weather[0].main === "Mist") {
         weatherIcon.src = "./assets/mist.png";
-         heroImage.style.backgroundImage = "url('./assets/mist.png')";
+        heroImage.style.backgroundImage = "url('./assets/mist.png')";
     }
     else if (data.weather[0].main === "Rain") {
         weatherIcon.src = "./assets/rain.png";
-         heroImage.style.backgroundImage = "url('./assets/rain.png')";
+        heroImage.style.backgroundImage = "url('./assets/rain.png')";
     }
     else if (data.weather[0].main === "Snow") {
         weatherIcon.src = "./assets/snow.png";
-         heroImage.style.backgroundImage = "url('./assets/snow.png')";
+        heroImage.style.backgroundImage = "url('./assets/snow.png')";
     }
+    document.querySelector("#weather").style.display = "block";
+    document.querySelector("#error").style.display = "none";
 }
 searchBtn.addEventListener("click", () => {
     weatherCheck(searchBox.value);
