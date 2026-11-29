@@ -10,13 +10,13 @@
 </head>
 <body>
 
-  <section class="flex justify-center items-center min-h-screen bg-[url('./assets/clear.webp')] bg-top-left bg-no-repeat">
+  <section class="flex justify-center items-center min-h-screen bg-[url('./assets/clear.webp')] bg-top-left bg-no-repeat" id="hero-image">
      <div class="border rounded-lg p-8 flex flex-col items-center backdrop-blur-lg">
       <div class="flex items-center gap-2" id="search">
   <input type="text" class="h-10 px-5 rounded-full border text-lg" placeholder="Enter City Name...">
   <button class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center text-lg">⌕</button>
 </div>
-      <div><img src="./assets/clear.webp" class="w-30"></div>
+      <div><img src="./assets/clear.webp" class="w-30" id="weather-icon"></div>
       <h2 class="text-4xl font-bold" id="temp">22 &deg;C</h2>
       <p class="text-xl" id="city">Rajshahi</p>
       <div class="flex gap-4 mt-4">
@@ -38,27 +38,7 @@
      </div>
   </section>
 
-  <script>
-    const apiKey = "83b954fdfd455cb60c42e81737a99f68";
-    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
-
-    const searchBox = document.querySelector("#search input")
-    const searchBtn = document.querySelector("#search button")
-
-   async function weatherCheck(city) {
-    const response = await fetch (apiUrl + city + `&appid=${apiKey}`);
-    let data = await response.json(); 
-  
-    document.querySelector("#city").innerHTML = data.name;
-    document.querySelector("#temp").innerHTML = Math.round(data.main.temp) + "&deg;C";
-    document.querySelector("#humidity").innerHTML = data.main.humidity + "%";
-    document.querySelector("#wind").innerHTML = data.wind.speed + "km/h";
-   }
-
-   searchBtn.addEventListener("click", ()=>{
-     weatherCheck(searchBox.value);
-   })
-  </script>
+  <script src="./app.js"></script>
 
 </body>
 </html>
