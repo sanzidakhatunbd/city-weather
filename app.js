@@ -53,3 +53,9 @@ async function weatherCheck(city) {
 searchBtn.addEventListener("click", () => {
     weatherCheck(searchBox.value);
 });
+
+searchBox.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        weatherCheck(searchBox.value);
+    }
+});
