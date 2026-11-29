@@ -17,26 +17,42 @@
   <button class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center text-lg">⌕</button>
 </div>
       <div><img src="./assets/clear.webp" class="w-30"></div>
-      <h2 class="text-4xl font-bold">22 &deg;C</h2>
-      <p class="text-xl">Rajshahi</p>
+      <h2 class="text-4xl font-bold" id="temp">22 &deg;C</h2>
+      <p class="text-xl" id="city">Rajshahi</p>
       <div class="flex gap-4 mt-4">
         <div class="flex gap-3 items-center">
           <img src="./assets/humidity.png" class="h-8">
           <div>
-            <p class="text-2xl font-semibold">53% </p>
+            <p class="text-2xl font-semibold" id="humidity">53% </p>
           <p class="text-lg">Humidity</p>
           </div>
         </div>
         <div class="flex gap-3 items-center">
           <img src="./assets/wind.png" class="h-8">
           <div>
-            <p class="text-2xl font-semibold">5.3 km/h </p>
+            <p class="text-2xl font-semibold" id="wind">5.3 km/h</p>
           <p class="text-lg">Wind Speed</p>
           </div>
         </div>
       </div>
      </div>
   </section>
+
+  <script>
+    const apiKey = "83b954fdfd455cb60c42e81737a99f68";
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=dhaka";
+
+   async function weatherCheck() {
+    const response = await fetch (apiUrl + `&appid=${apiKey}`);
+    let data = await response.json(); 
+    console.log(data);
+    document.querySelector("#city").innerHTML = data.name;
+    document.querySelector("#temp").innerHTML = Math.round(data.main.temp) + "&deg;C";
+    document.querySelector("#humidity").innerHTML = data.main.humidity + "%";
+    document.querySelector("#wind").innerHTML = data.wind.speed + "km/h";
+   }
+   weatherCheck();
+  </script>
 
 </body>
 </html>
